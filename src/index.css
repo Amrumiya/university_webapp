@@ -1,0 +1,41 @@
+/* ===== Color palette — change these to match the university's brand ===== */
+:root {
+  --bg: #0b1020;          /* page background */
+  --surface: #141b33;     /* cards, inputs, buttons */
+  --surface-2: #1c2547;   /* header, raised elements */
+  --border: #2a3566;
+  --text: #f4f6ff;
+  --muted: #9aa6d1;       /* secondary text */
+  --faint: #5d6a9a;       /* disabled text */
+
+  --primary: #6d5efc;     /* violet — main brand color */
+  --primary-2: #22d3ee;   /* cyan — gradient partner */
+  --accent: #ffc53d;      /* gold — scores, medals, highlights */
+  --success: #22c55e;
+  --danger: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 0%, #241f5c 0%, transparent 45%),
+    radial-gradient(circle at 100% 100%, #0c3b4d 0%, transparent 40%),
+    var(--bg);
+  user-select: none; /* stops text getting highlighted when people tap fast */
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}

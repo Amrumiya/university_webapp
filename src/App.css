@@ -1,0 +1,628 @@
+/* =========================================================
+   Layout
+   ========================================================= */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+/* Centers each screen both ways, and still scrolls if it's too tall */
+.content > * {
+  margin: auto;
+}
+
+/* =========================================================
+   Header: logo | title | logo
+   ========================================================= */
+.header {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* keeps the title perfectly centered */
+  align-items: center;
+  gap: 24px;
+  padding: 18px 36px;
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* gradient line under the header */
+.header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-2), var(--accent));
+}
+
+.logo-box {
+  width: 150px;
+  height: 96px;
+  padding: 10px;
+  background: #ffffff; /* remove this line if your logos are white */
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.logo-box.left {
+  justify-self: start;
+}
+
+.logo-box.right {
+  justify-self: end;
+}
+
+.logo-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.title-block {
+  text-align: center;
+  -webkit-touch-callout: none;
+}
+
+.title {
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #ffffff 0%, var(--primary-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tagline {
+  margin-top: 4px;
+  font-size: 18px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* =========================================================
+   Buttons
+   ========================================================= */
+.primary {
+  font-size: 34px;
+  font-weight: 700;
+  padding: 22px 40px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(109, 94, 252, 0.35);
+  transition: transform 0.1s;
+}
+
+.primary:active {
+  transform: scale(0.97);
+}
+
+.primary:disabled {
+  background: var(--surface-2);
+  color: var(--faint);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.secondary {
+  font-size: 30px;
+  font-weight: 600;
+  padding: 20px 36px;
+  border-radius: 16px;
+  border: 2px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+
+.danger {
+  font-size: 30px;
+  font-weight: 700;
+  padding: 20px 36px;
+  border: none;
+  border-radius: 16px;
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.button-row {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+/* =========================================================
+   Registration
+   ========================================================= */
+.register {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.register h1 {
+  font-size: 48px;
+  text-align: center;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field > span {
+  font-size: 24px;
+  color: var(--muted);
+}
+
+.field input {
+  font-size: 30px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+  user-select: text;
+}
+
+.field input:focus {
+  border-color: var(--primary-2);
+}
+
+.choice-row {
+  display: flex;
+  gap: 16px;
+}
+
+.choice {
+  flex: 1;
+  font-size: 30px;
+  padding: 20px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.choice.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  font-weight: 700;
+}
+
+/* =========================================================
+   Subject selection
+   ========================================================= */
+.subjects {
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+}
+
+.subjects h1 {
+  font-size: 48px;
+  margin-bottom: 32px;
+}
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.subject-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 36px 24px;
+  border: none;
+  border-radius: 24px;
+  color: #ffffff;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.3);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.subject-card:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.subject-icon {
+  font-size: 64px;
+}
+
+.subject-name {
+  font-size: 38px;
+  font-weight: 700;
+}
+
+.subject-count {
+  font-size: 22px;
+  opacity: 0.85;
+}
+
+/* =========================================================
+   Quiz
+   ========================================================= */
+.quiz {
+  width: 100%;
+  max-width: 1300px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.timer {
+  position: relative;
+  height: 44px;
+  background: var(--surface);
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.timer-fill {
+  height: 100%;
+  border-radius: 22px;
+  transition: width 0.1s linear, background 0.3s;
+}
+
+.timer-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.question {
+  font-size: 52px;
+  line-height: 1.25;
+  text-align: center;
+  min-height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  text-align: left;
+  font-size: 32px;
+  padding: 28px;
+  border-radius: 20px;
+  border: 3px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option-letter {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.option.correct {
+  background: #16a34a;
+  border-color: var(--success);
+}
+
+.option.wrong {
+  background: #dc2626;
+  border-color: var(--danger);
+}
+
+.option.faded {
+  opacity: 0.4;
+}
+
+.feedback {
+  height: 50px;
+  text-align: center;
+  font-size: 38px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   Results
+   ========================================================= */
+.results {
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.results h1 {
+  font-size: 52px;
+}
+
+.results h2 {
+  font-size: 36px;
+  margin-top: 20px;
+}
+
+.results-score {
+  font-size: 80px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.results-sub {
+  font-size: 28px;
+  color: var(--muted);
+}
+
+.results-badge {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--success);
+}
+
+/* =========================================================
+   Top 3 list
+   ========================================================= */
+.top-three {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.top-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 22px;
+  background: var(--surface);
+  border-radius: 16px;
+  text-align: left;
+}
+
+.top-row.me {
+  outline: 3px solid var(--accent);
+}
+
+.medal {
+  font-size: 40px;
+}
+
+.top-name {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.top-name small {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.top-score {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.empty {
+  font-size: 24px;
+  color: var(--faint);
+  padding: 20px;
+}
+
+/* =========================================================
+   Winners screen
+   ========================================================= */
+.leaderboard {
+  width: 100%;
+  max-width: 1500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.leaderboard h1 {
+  font-size: 48px;
+}
+
+.leaderboard-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.leaderboard-card {
+  background: rgba(20, 27, 51, 0.8);
+  border-top: 8px solid;
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.leaderboard-card h2 {
+  font-size: 32px;
+  margin-bottom: 14px;
+}
+
+/* =========================================================
+   Admin panel
+   ========================================================= */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(5, 8, 20, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin {
+  width: min(600px, 90vw);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: center;
+}
+
+.admin h1 {
+  font-size: 44px;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.admin input {
+  font-size: 36px;
+  padding: 18px;
+  text-align: center;
+  letter-spacing: 8px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  user-select: text;
+}
+
+.admin input:focus {
+  border-color: var(--primary-2);
+}
+
+.admin-info {
+  font-size: 26px;
+  color: var(--muted);
+}
+
+.admin-error {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.admin-ok {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--success);
+}
+/* ---------- Admin gear button ---------- */
+.admin-button {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 30px;
+  opacity: 0.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-button:active {
+  opacity: 1;
+}
+/* ---------- "See winners" button ---------- */
+.winners-button {
+  align-self: center; /* don't stretch across the form */
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 26px;
+  font-weight: 700;
+  padding: 16px 36px;
+  border-radius: 999px; /* pill shape */
+  border: 2px solid rgba(255, 197, 61, 0.6);
+  background: linear-gradient(90deg, rgba(255, 197, 61, 0.18), rgba(255, 197, 61, 0.04));
+  color: var(--accent);
+  box-shadow: 0 0 24px rgba(255, 197, 61, 0.15);
+  transition: transform 0.1s, box-shadow 0.2s;
+}
+
+.winners-button:active {
+  transform: scale(0.96);
+  box-shadow: 0 0 36px rgba(255, 197, 61, 0.4);
+}
+
+/* small wiggle every few seconds to catch people's eye */
+.trophy {
+  display: inline-block;
+  font-size: 30px;
+  animation: trophy-wiggle 3s ease-in-out infinite;
+}
+
+@keyframes trophy-wiggle {
+  0%, 70%, 100% { transform: rotate(0) translateY(0); }
+  76% { transform: rotate(-12deg) translateY(-3px); }
+  82% { transform: rotate(10deg) translateY(-3px); }
+  88% { transform: rotate(-6deg) translateY(0); }
+  94% { transform: rotate(3deg); }
+}
