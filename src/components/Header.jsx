@@ -1,8 +1,6 @@
+import { T } from '../texts'
 import universityLogo from '../assets/logos/university_logo.jpg'
 import instituteLogo from '../assets/logos/institute_logo.jpg'
-
-const APP_NAME = 'University Quiz'
-const TAGLINE = 'Test your knowledge · Beat the clock'
 
 function Header() {
   return (
@@ -12,8 +10,8 @@ function Header() {
       </div>
 
       <div className="title-block">
-        <h1 className="title">{APP_NAME}</h1>
-        <p className="tagline">{TAGLINE}</p>
+        <h1 className="title">{T.appName}</h1>
+        <p className="tagline">{T.tagline}</p>
       </div>
 
       <div className="logo-box right">

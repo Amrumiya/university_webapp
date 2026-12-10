@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ADMIN_PIN } from '../data/questions'
 import { clearScores, loadScores } from '../data/storage'
+import { T } from '../texts'
 
 function AdminPanel({ onClose }) {
   const [pin, setPin] = useState('')
@@ -15,7 +16,7 @@ function AdminPanel({ onClose }) {
       setUnlocked(true)
       setError('')
     } else {
-      setError('Wrong PIN')
+      setError(T.wrongPin)
       setPin('')
     }
   }
@@ -23,13 +24,13 @@ function AdminPanel({ onClose }) {
   function handleClear() {
     clearScores()
     setConfirming(false)
-    setMessage('All scores deleted ✅')
+    setMessage(T.deleted)
   }
 
   return (
     <div className="overlay">
       <div className="admin">
-        <h1>⚙️ Admin</h1>
+        <h1>{T.admin}</h1>
 
         {!unlocked ? (
           <form className="admin-form" onSubmit={handleUnlock}>
@@ -42,26 +43,26 @@ function AdminPanel({ onClose }) {
               autoFocus
             />
             {error && <p className="admin-error">{error}</p>}
-            <button type="submit" className="primary">Unlock</button>
+            <button type="submit" className="primary">{T.unlock}</button>
           </form>
         ) : (
           <div className="admin-form">
-            <p className="admin-info">Saved rounds: {loadScores().length}</p>
+            <p className="admin-info">{T.savedRounds(loadScores().length)}</p>
             {message && <p className="admin-ok">{message}</p>}
 
             {!confirming ? (
               <button className="danger" onClick={() => setConfirming(true)}>
-                🗑 Delete all scores
+                {T.deleteAll}
               </button>
             ) : (
               <>
-                <p className="admin-error">This can't be undone. Are you sure?</p>
+                <p className="admin-error">{T.confirmDelete}</p>
                 <div className="button-row">
                   <button className="secondary" onClick={() => setConfirming(false)}>
-                    Cancel
+                    {T.cancel}
                   </button>
                   <button className="danger" onClick={handleClear}>
-                    Yes, delete
+                    {T.yesDelete}
                   </button>
                 </div>
               </>
@@ -69,7 +70,7 @@ function AdminPanel({ onClose }) {
           </div>
         )}
 
-        <button className="secondary" onClick={onClose}>Close</button>
+        <button className="secondary" onClick={onClose}>{T.close}</button>
       </div>
     </div>
   )

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import Header from './components/Header'
 import AdminPanel from './components/AdminPanel'
+import Welcome from './screens/Welcome'
 import Register from './screens/Register'
 import SubjectSelect from './screens/SubjectSelect'
 import Quiz from './screens/Quiz'
@@ -11,23 +12,23 @@ import { IDLE_SECONDS } from './data/questions'
 import './App.css'
 
 function App() {
-  // Screens: 'register' → 'subjects' → 'quiz' → 'results'  (+ 'leaderboard')
-  const [screen, setScreen] = useState('register')
+  // Screens: 'welcome' → 'register' → 'subjects' → 'quiz' → 'results'  (+ 'leaderboard')
+  const [screen, setScreen] = useState('welcome')
   const [player, setPlayer] = useState(null)
   const [subject, setSubject] = useState(null)
   const [result, setResult] = useState(null)
   const [adminOpen, setAdminOpen] = useState(false)
-  const [resetKey, setResetKey] = useState(0) // changing this gives a fresh, empty form
+  const [resetKey, setResetKey] = useState(0)
 
-  // 💤 Go back to a clean start screen if nobody touches anything for a while
+  // Back to the welcome page if nobody touches anything for a while
   useEffect(() => {
-    if (screen === 'quiz') return // the quiz has its own timer
+    if (screen === 'quiz') return
 
     let timer
     function restartTimer() {
       clearTimeout(timer)
       timer = setTimeout(() => {
-        setScreen('register')
+        setScreen('welcome')
         setResetKey((k) => k + 1)
       }, IDLE_SECONDS * 1000)
     }
@@ -67,26 +68,25 @@ function App() {
     setScreen('results')
   }
 
+  function goToWelcome() {
+    setScreen('welcome')
+    setResetKey((k) => k + 1)
+  }
+
   return (
     <div className="app">
-      {screen !== 'quiz' && !adminOpen && (
-  <button
-    className="admin-button"
-    onClick={() => setAdminOpen(true)}
-    aria-label="Admin"
-  >
-    ⚙️
-  </button>
-)}
       <Header />
 
       <main className="content">
-        {screen === 'register' && (
-          <Register
-            key={resetKey}
-            onDone={handleRegistered}
+        {screen === 'welcome' && (
+          <Welcome
+            onPlay={() => setScreen('register')}
             onShowLeaderboard={() => setScreen('leaderboard')}
           />
+        )}
+
+        {screen === 'register' && (
+          <Register key={resetKey} onDone={handleRegistered} />
         )}
 
         {screen === 'subjects' && (
@@ -102,15 +102,23 @@ function App() {
             player={player}
             subject={subject}
             result={result}
-            onNextPlayer={() => setScreen('register')}
+            onNextPlayer={goToWelcome}
             onShowLeaderboard={() => setScreen('leaderboard')}
           />
         )}
 
-        {screen === 'leaderboard' && (
-          <Leaderboard onBack={() => setScreen('register')} />
-        )}
+        {screen === 'leaderboard' && <Leaderboard onBack={goToWelcome} />}
       </main>
+
+      {screen !== 'quiz' && !adminOpen && (
+        <button
+          className="admin-button"
+          onClick={() => setAdminOpen(true)}
+          aria-label="Admin"
+        >
+          ⚙️
+        </button>
+      )}
 
       {adminOpen && <AdminPanel onClose={() => setAdminOpen(false)} />}
     </div>

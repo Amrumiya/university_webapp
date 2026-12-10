@@ -1,8 +1,10 @@
+import { T } from '../texts'
+
 const MEDALS = ['🥇', '🥈', '🥉']
 
 function TopThree({ entries, highlightId }) {
   if (entries.length === 0) {
-    return <p className="empty">No scores yet, be the first!</p>
+    return <p className="empty">{T.noScores}</p>
   }
 
   return (
@@ -13,7 +15,7 @@ function TopThree({ entries, highlightId }) {
           <span className="top-name">
             {e.name}
             <small>
-              {e.role === 'teacher' ? `Teacher · ${e.course}` : `${e.course} · Year ${e.year}`}
+              {e.role === 'teacher' ? T.teacherLine(e.course) : T.studentLine(e.course, e.year)}
             </small>
           </span>
           <span className="top-score">{e.score}</span>

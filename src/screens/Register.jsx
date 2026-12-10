@@ -1,14 +1,14 @@
 import { useState } from 'react'
+import { T } from '../texts'
 
 const YEARS = [1, 2, 3, 4, 5]
 
-function Register({ onDone, onShowLeaderboard }) {
+function Register({ onDone }) {
   const [name, setName] = useState('')
   const [course, setCourse] = useState('')
   const [role, setRole] = useState('') // 'student' or 'teacher'
   const [year, setYear] = useState(null)
 
-  // Continue only unlocks when everything needed is filled in
   const isValid =
     name.trim() !== '' &&
     course.trim() !== '' &&
@@ -16,7 +16,7 @@ function Register({ onDone, onShowLeaderboard }) {
     (role === 'teacher' || year !== null)
 
   function handleSubmit(e) {
-    e.preventDefault() // stop the page from reloading
+    e.preventDefault()
     if (!isValid) return
     onDone({
       name: name.trim(),
@@ -28,56 +28,56 @@ function Register({ onDone, onShowLeaderboard }) {
 
   function chooseTeacher() {
     setRole('teacher')
-    setYear(null) // teachers don't have a year of study
+    setYear(null)
   }
 
   return (
     <form className="register" onSubmit={handleSubmit}>
-      <h1>Who's playing?</h1>
+      <h1>{T.registerTitle}</h1>
 
       <label className="field">
-        <span>Full name</span>
+        <span>{T.fullName}</span>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="e.g. Anna Ivanova"
+          placeholder={T.fullNamePlaceholder}
           maxLength={40}
         />
       </label>
 
       <label className="field">
-        <span>Course</span>
+        <span>{T.course}</span>
         <input
           value={course}
           onChange={(e) => setCourse(e.target.value)}
-          placeholder="e.g. Computer Science"
+          placeholder={T.coursePlaceholder}
           maxLength={40}
         />
       </label>
 
       <div className="field">
-        <span>I am a</span>
+        <span>{T.whoAreYou}</span>
         <div className="choice-row">
           <button
             type="button"
             className={role === 'student' ? 'choice selected' : 'choice'}
             onClick={() => setRole('student')}
           >
-            🎓 Student
+            🎓 {T.student}
           </button>
           <button
             type="button"
             className={role === 'teacher' ? 'choice selected' : 'choice'}
             onClick={chooseTeacher}
           >
-            👨‍🏫 Teacher
+            👨‍🏫 {T.teacher}
           </button>
         </div>
       </div>
 
       {role === 'student' && (
         <div className="field">
-          <span>Year of study</span>
+          <span>{T.yearOfStudy}</span>
           <div className="choice-row">
             {YEARS.map((y) => (
               <button
@@ -94,11 +94,7 @@ function Register({ onDone, onShowLeaderboard }) {
       )}
 
       <button type="submit" className="primary" disabled={!isValid}>
-        Continue →
-      </button>
-           <button type="button" className="winners-button" onClick={onShowLeaderboard}>
-        <span className="trophy">🏆</span>
-        See winners
+        {T.continue} →
       </button>
     </form>
   )

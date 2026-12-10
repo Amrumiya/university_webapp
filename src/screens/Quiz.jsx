@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
 import { QUESTIONS_PER_ROUND, SECONDS_PER_QUESTION } from '../data/questions'
+import { T } from '../texts'
 
-const LETTERS = ['A', 'B', 'C', 'D']
-const FEEDBACK_MS = 1500 // how long to show right/wrong before the next question
+const LETTERS = ['А', 'Б', 'В', 'Г']
+const FEEDBACK_MS = 700 // short pause after answering, before the next question
 
 // Mix up the order of a list (Fisher–Yates shuffle)
 function shuffle(list) {
@@ -14,22 +15,31 @@ function shuffle(list) {
   return copy
 }
 
+// Shuffle a question's options and remember where the correct one ended up
+function shuffleOptions(q) {
+  const order = shuffle(q.options.map((_, i) => i)) // e.g. [2, 0, 3, 1]
+  return {
+    question: q.question,
+    options: order.map((i) => q.options[i]),
+    answer: order.indexOf(q.answer),
+  }
+}
+
 function Quiz({ subject, onFinish }) {
-  // Pick this round's questions once, when the quiz starts
+  // Pick this round's questions once: shuffled order + shuffled options
   const [questions] = useState(() =>
-    shuffle(subject.questions).slice(0, QUESTIONS_PER_ROUND)
+    shuffle(subject.questions).slice(0, QUESTIONS_PER_ROUND).map(shuffleOptions)
   )
   const [index, setIndex] = useState(0)
   const [timeLeft, setTimeLeft] = useState(SECONDS_PER_QUESTION)
   const [picked, setPicked] = useState(null) // null = not answered, -1 = time ran out
   const [score, setScore] = useState(0)
   const [correctCount, setCorrectCount] = useState(0)
-  const [lastPoints, setLastPoints] = useState(0)
 
   const current = questions[index]
   const answered = picked !== null
 
-  // ⏱ Countdown for the current question
+  // Countdown
   useEffect(() => {
     if (answered) return
     const deadline = Date.now() + SECONDS_PER_QUESTION * 1000
@@ -38,14 +48,13 @@ function Quiz({ subject, onFinish }) {
       setTimeLeft(left)
       if (left === 0) {
         clearInterval(timer)
-        setPicked(-1) // time's up
-        setLastPoints(0)
+        setPicked(-1)
       }
     }, 100)
     return () => clearInterval(timer)
   }, [index, answered])
 
-  // ➡️ After answering, wait a moment, then go to the next question or finish
+  // Next question / finish
   useEffect(() => {
     if (!answered) return
     const t = setTimeout(() => {
@@ -63,20 +72,19 @@ function Quiz({ subject, onFinish }) {
   function handleAnswer(optionIndex) {
     if (answered) return
     const isCorrect = optionIndex === current.answer
-    // 500 for being right + up to 500 more for being fast
+    // Scoring still happens, it's just not shown until the end
     const points = isCorrect
       ? 500 + Math.round(500 * (timeLeft / SECONDS_PER_QUESTION))
       : 0
     setPicked(optionIndex)
-    setLastPoints(points)
     setScore((s) => s + points)
     if (isCorrect) setCorrectCount((c) => c + 1)
   }
 
+  // Only show WHICH option was tapped, never whether it was right
   function optionClass(i) {
     if (!answered) return 'option'
-    if (i === current.answer) return 'option correct'
-    if (i === picked) return 'option wrong'
+    if (i === picked) return 'option selected'
     return 'option faded'
   }
 
@@ -87,8 +95,7 @@ function Quiz({ subject, onFinish }) {
     <div className="quiz">
       <div className="quiz-top">
         <span>{subject.icon} {subject.name}</span>
-        <span>Question {index + 1} / {questions.length}</span>
-        <span>⭐ {score}</span>
+        <span>{T.questionOf(index + 1, questions.length)}</span>
       </div>
 
       <div className="timer">
@@ -96,7 +103,7 @@ function Quiz({ subject, onFinish }) {
           className="timer-fill"
           style={{ width: `${percentLeft}%`, background: barColor }}
         />
-        <span className="timer-text">{Math.ceil(timeLeft)}s</span>
+        <span className="timer-text">{Math.ceil(timeLeft)} {T.seconds}</span>
       </div>
 
       <h1 className="question">{current.question}</h1>
@@ -116,12 +123,7 @@ function Quiz({ subject, onFinish }) {
       </div>
 
       <div className="feedback">
-        {answered &&
-          (picked === -1
-            ? "⏰ Time's up!"
-            : lastPoints > 0
-            ? `✅ Correct! +${lastPoints}`
-            : '❌ Wrong answer')}
+        {answered && (picked === -1 ? T.timeUp : T.answerAccepted)}
       </div>
     </div>
   )

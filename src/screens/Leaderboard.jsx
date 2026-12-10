@@ -1,11 +1,12 @@
 import { SUBJECTS } from '../data/questions'
 import { getTopThree } from '../data/storage'
 import TopThree from '../components/TopThree'
+import { T } from '../texts'
 
 function Leaderboard({ onBack }) {
   return (
     <div className="leaderboard">
-      <h1>🏆 Winners by subject</h1>
+      <h1>{T.winnersTitle}</h1>
 
       <div className="leaderboard-grid">
         {SUBJECTS.map((subject) => (
@@ -21,7 +22,7 @@ function Leaderboard({ onBack }) {
       </div>
 
       <button className="primary" onClick={onBack}>
-        ← Back
+        ← {T.back}
       </button>
     </div>
   )

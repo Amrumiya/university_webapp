@@ -626,3 +626,73 @@
   88% { transform: rotate(-6deg) translateY(0); }
   94% { transform: rotate(3deg); }
 }
+/* ---------- Welcome page ---------- */
+.welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  text-align: center;
+}
+
+.welcome-title {
+  font-size: 110px;
+  font-weight: 900;
+  line-height: 1.05;
+  background: linear-gradient(90deg, var(--accent), #ffffff 50%, var(--primary-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.welcome-subtitle {
+  font-size: 34px;
+  color: var(--muted);
+}
+
+.play-button {
+  margin: 24px 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 52px;
+  font-weight: 800;
+  padding: 28px 72px 28px 32px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  color: #ffffff;
+  animation: play-pulse 2s ease-in-out infinite;
+  transition: transform 0.1s;
+}
+
+.play-button:active {
+  transform: scale(0.96);
+}
+
+.play-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  padding-left: 6px; /* the ▶ looks centered this way */
+}
+
+/* soft "breathing" ring around the play button */
+@keyframes play-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(109, 94, 252, 0.55); }
+  50% { box-shadow: 0 0 0 26px rgba(109, 94, 252, 0); }
+}
+
+.button-row {
+  align-items: center;
+}
+/* ---------- Neutral "answer picked" style (no right/wrong reveal) ---------- */
+.option.selected {
+  background: var(--primary);
+  border-color: var(--primary-2);
+}
