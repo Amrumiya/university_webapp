@@ -696,3 +696,257 @@
   background: var(--primary);
   border-color: var(--primary-2);
 }
+
+/* =========================================================
+   Responsive: the app adapts to the screen size by itself
+   ========================================================= */
+
+/* ---------- Tablets & smaller TVs ---------- */
+@media (max-width: 1100px) {
+  .header {
+    padding: 12px 20px;
+    gap: 12px;
+  }
+  .logo-box {
+    width: 110px;
+    height: 72px;
+    padding: 8px;
+    border-radius: 14px;
+  }
+  .title {
+    font-size: 34px;
+  }
+  .tagline {
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+  .content {
+    padding: 24px;
+  }
+  .welcome-title {
+    font-size: 76px;
+  }
+  .register h1,
+  .subjects h1,
+  .leaderboard h1 {
+    font-size: 38px;
+  }
+  .question {
+    font-size: 40px;
+    min-height: 110px;
+  }
+  .option {
+    font-size: 26px;
+    padding: 22px;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 700px) {
+  /* Header: small logos, title in between, no tagline */
+  .header {
+    grid-template-columns: auto 1fr auto;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .logo-box {
+    width: 56px;
+    height: 56px;
+    padding: 5px;
+    border-radius: 12px;
+  }
+  .title {
+    font-size: 20px;
+    letter-spacing: 0;
+  }
+  .tagline {
+    display: none;
+  }
+  .content {
+    padding: 16px;
+  }
+
+  /* Welcome */
+  .welcome {
+    gap: 18px;
+  }
+  .welcome-title {
+    font-size: 48px;
+  }
+  .welcome-subtitle {
+    font-size: 20px;
+  }
+  .play-button {
+    font-size: 32px;
+    padding: 18px 40px 18px 20px;
+    gap: 14px;
+  }
+  .play-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 24px;
+  }
+  .winners-button {
+    font-size: 20px;
+    padding: 12px 24px;
+  }
+  .trophy {
+    font-size: 24px;
+  }
+
+  /* Headings */
+  .register h1,
+  .subjects h1,
+  .leaderboard h1 {
+    font-size: 28px;
+  }
+  .results h1 {
+    font-size: 30px;
+  }
+
+  /* Registration */
+  .register {
+    gap: 18px;
+  }
+  .field > span {
+    font-size: 18px;
+  }
+  .field input {
+    font-size: 20px;
+    padding: 14px 16px;
+  }
+  .choice-row {
+    gap: 10px;
+  }
+  .choice {
+    font-size: 20px;
+    padding: 14px 8px;
+  }
+
+  /* Buttons */
+  .primary {
+    font-size: 22px;
+    padding: 16px 24px;
+  }
+  .secondary,
+  .danger {
+    font-size: 20px;
+    padding: 14px 24px;
+  }
+  .button-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Subjects: one column, icon on the left */
+  .subject-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .subject-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 18px 20px;
+    gap: 16px;
+  }
+  .subject-icon {
+    font-size: 40px;
+  }
+  .subject-name {
+    flex: 1;
+    font-size: 24px;
+    text-align: left;
+  }
+  .subject-count {
+    font-size: 16px;
+  }
+
+  /* Quiz: answers stacked in one column */
+  .quiz {
+    gap: 16px;
+  }
+  .quiz-top {
+    font-size: 16px;
+  }
+  .timer {
+    height: 30px;
+  }
+  .timer-text {
+    font-size: 16px;
+  }
+  .question {
+    font-size: 24px;
+    min-height: 80px;
+  }
+  .options {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .option {
+    font-size: 18px;
+    padding: 14px;
+    gap: 14px;
+  }
+  .option-letter {
+    width: 40px;
+    height: 40px;
+  }
+  .feedback {
+    font-size: 22px;
+    height: 32px;
+  }
+
+  /* Results & top 3 */
+  .results-score {
+    font-size: 54px;
+  }
+  .results-sub,
+  .results-badge {
+    font-size: 18px;
+  }
+  .results h2 {
+    font-size: 24px;
+  }
+  .top-row {
+    padding: 10px 14px;
+    gap: 12px;
+  }
+  .medal {
+    font-size: 28px;
+  }
+  .top-name {
+    font-size: 18px;
+  }
+  .top-name small {
+    font-size: 13px;
+  }
+  .top-score {
+    font-size: 20px;
+  }
+
+  /* Winners screen: one card per row */
+  .leaderboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .leaderboard-card h2 {
+    font-size: 22px;
+  }
+
+  /* Admin */
+  .admin {
+    padding: 24px;
+  }
+  .admin h1 {
+    font-size: 28px;
+  }
+  .admin input {
+    font-size: 26px;
+  }
+  .admin-button {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+    right: 12px;
+    bottom: 12px;
+  }
+}
