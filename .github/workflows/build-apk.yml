@@ -26,6 +26,8 @@ jobs:
       - name: Build the web app
         run: npm run build
 
+        
+
       - name: Copy the web app into the Android project
         run: npx cap sync android
 
