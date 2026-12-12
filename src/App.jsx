@@ -4,6 +4,7 @@ import AdminPanel from './components/AdminPanel'
 import Welcome from './screens/Welcome'
 import Register from './screens/Register'
 import SubjectSelect from './screens/SubjectSelect'
+import LanguageSelect from './screens/LanguageSelect'
 import Quiz from './screens/Quiz'
 import Results from './screens/Results'
 import Leaderboard from './screens/Leaderboard'
@@ -12,10 +13,11 @@ import { IDLE_SECONDS } from './data/questions'
 import './App.css'
 
 function App() {
-  // Screens: 'welcome' → 'register' → 'subjects' → 'quiz' → 'results'  (+ 'leaderboard')
+  // Screens: 'welcome' → 'register' → 'subjects' → 'language' → 'quiz' → 'results'  (+ 'leaderboard')
   const [screen, setScreen] = useState('welcome')
   const [player, setPlayer] = useState(null)
   const [subject, setSubject] = useState(null)
+  const [language, setLanguage] = useState(null)
   const [result, setResult] = useState(null)
   const [adminOpen, setAdminOpen] = useState(false)
   const [resetKey, setResetKey] = useState(0)
@@ -50,6 +52,11 @@ function App() {
 
   function handleSubjectPicked(pickedSubject) {
     setSubject(pickedSubject)
+    setScreen('language')
+  }
+
+  function handleLanguagePicked(lang) {
+    setLanguage(lang)
     setScreen('quiz')
   }
 
@@ -60,6 +67,7 @@ function App() {
       role: player.role,
       year: player.year,
       subjectId: subject.id,
+      language,
       score: quizResult.score,
       correct: quizResult.correct,
       total: quizResult.total,
@@ -93,8 +101,20 @@ function App() {
           <SubjectSelect player={player} onPick={handleSubjectPicked} />
         )}
 
+        {screen === 'language' && (
+          <LanguageSelect
+            subject={subject}
+            onPick={handleLanguagePicked}
+            onBack={() => setScreen('subjects')}
+          />
+        )}
+
         {screen === 'quiz' && (
-          <Quiz subject={subject} onFinish={handleQuizFinished} />
+          <Quiz
+            subject={subject}
+            pool={subject.questions[language]}
+            onFinish={handleQuizFinished}
+          />
         )}
 
         {screen === 'results' && (

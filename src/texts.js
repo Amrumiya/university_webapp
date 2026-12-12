@@ -64,4 +64,11 @@ export const T = {
   deleted: 'Ҳамаи натиҷаҳо нест карда шуданд ✅',
   close: 'Пӯшидан',
     answerAccepted: '✔ Ҷавоб қабул шуд',
+      overtimeTitle: 'Холҳо баробар!',
+  overtimeText: 'Бозии иловагӣ: то хатои аввал ҷавоб диҳед',
+  overtimeCounter: (n) => `⚡ Саволи иловагӣ ${n}`,
+    soundOn: '🔊 Садо: фаъол',
+  soundOff: '🔇 Садо: хомӯш',
+    pickLanguage: 'Забони саволҳоро интихоб кунед',
+  noQuestions: 'Ҳоло савол нест',
 }

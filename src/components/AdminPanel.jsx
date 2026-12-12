@@ -2,14 +2,19 @@ import { useState } from 'react'
 import { ADMIN_PIN } from '../data/questions'
 import { clearScores, loadScores } from '../data/storage'
 import { T } from '../texts'
-
+import { isMuted, setMuted } from '../sound'
 function AdminPanel({ onClose }) {
   const [pin, setPin] = useState('')
   const [unlocked, setUnlocked] = useState(false)
   const [error, setError] = useState('')
   const [confirming, setConfirming] = useState(false)
   const [message, setMessage] = useState('')
+const [muted, setMutedState] = useState(isMuted())
 
+function toggleSound() {
+  setMuted(!muted)
+  setMutedState(!muted)
+}
   function handleUnlock(e) {
     e.preventDefault()
     if (pin === ADMIN_PIN) {
@@ -48,6 +53,9 @@ function AdminPanel({ onClose }) {
         ) : (
           <div className="admin-form">
             <p className="admin-info">{T.savedRounds(loadScores().length)}</p>
+          <button className="secondary" onClick={toggleSound}>
+  {muted ? T.soundOff : T.soundOn}
+</button>
             {message && <p className="admin-ok">{message}</p>}
 
             {!confirming ? (

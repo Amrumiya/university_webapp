@@ -1,9 +1,10 @@
-import { SUBJECTS } from '../data/questions'
+import { SUBJECTS, QUESTIONS_PER_ROUND } from '../data/questions'
+import { T } from '../texts'
 
 function SubjectSelect({ player, onPick }) {
   return (
     <div className="subjects">
-      <h1>Hi, {player.name}! Pick a subject</h1>
+      <h1>{T.pickSubject(player.name)}</h1>
 
       <div className="subject-grid">
         {SUBJECTS.map((subject) => (
@@ -15,7 +16,7 @@ function SubjectSelect({ player, onPick }) {
           >
             <span className="subject-icon">{subject.icon}</span>
             <span className="subject-name">{subject.name}</span>
-            <span className="subject-count">{subject.questions.length} questions</span>
+            <span className="subject-count">{T.questionsCount(QUESTIONS_PER_ROUND)}</span>
           </button>
         ))}
       </div>
